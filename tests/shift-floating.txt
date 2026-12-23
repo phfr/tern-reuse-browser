@@ -1,0 +1,14 @@
+# Shift+Cmd-click opens a tab in a visible floating browser too.
+# expect shift https://example.com/open+https://example.com/one
+ready
+browser open "https://example.com/open"
+wait 500
+pip float br
+wait 500
+focus left
+feed links.txt
+wait 400
+click 90 58 meta shift
+wait 1000
+shot shift
+boxes .kit-web-u

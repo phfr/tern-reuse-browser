@@ -1,10 +1,11 @@
 --!nonstrict
 -- ⌘-click on a web link loads it in the browser block already on screen in
--- that tab, instead of opening another one beside the pane.
+-- that tab, instead of opening another one beside the pane. ⇧⌘-click loads it
+-- in a new tab of that block, keeping the page that was open.
 --
--- Left to Tern: tabs with no browser block, ⇧⌘-click (a new block), ⌥⌘-click
--- (the default browser), the link menu (its items hold no modifiers), and
--- GitHub pages Tern draws as GitHub blocks.
+-- Left to Tern: tabs with no browser block, ⌥⌘-click (the default browser), the
+-- link menu (its items hold no modifiers), and GitHub pages Tern draws as
+-- GitHub blocks.
 
 local function is_github_block(url: string, cx: WindowCx): boolean
 	local page = string.match(url, "^https?://github%.com/[^/]+/[^/]+/(%a+)")
@@ -14,7 +15,7 @@ end
 
 tern.route.link(function(link, cx)
 	local mods = link.mods
-	if not mods.cmd or mods.alt or mods.shift or mods.ctrl then
+	if not mods.cmd or mods.alt or mods.ctrl then
 		return nil
 	end
 	if link.pane == nil or not string.match(link.url, "^https?://") then
@@ -53,6 +54,11 @@ tern.route.link(function(link, cx)
 			return
 		end
 		local block = target
+		if mods.shift then
+			-- Acts on the focused block, and shows the tab `goto` then loads.
+			cx.layout:focus(block)
+			cx:action("browser.new_tab")
+		end
 		cx.browser:call({ op = "goto", block = block, url = link.url }):next(function(went, _, cx)
 			if went and went.ok then
 				cx.layout:focus(block)

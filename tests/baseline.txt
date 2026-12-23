@@ -1,4 +1,4 @@
-# One browser block opened without the plugin: run.sh counts blocks by it.
+# No browser block, then one opened without the plugin.
 # expect none
 # expect one https://example.com/open
 ready

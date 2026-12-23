@@ -1,14 +1,24 @@
-# Shift+Cmd-click opens another block.
+# Shift+Cmd-click opens a tab in the block on screen, which Cmd-click then reuses.
 # expect first https://example.com/one
-# expect shift https://example.com/one https://example.com/two
+# expect shift https://example.com/one+https://example.com/two
+# expect reused https://example.com/one+https://github.com/octocat/Hello-World
+# expect third https://example.com/one+https://github.com/octocat/Hello-World+https://example.com/two
 ready
 feed links.txt
 wait 400
-click 90 58 meta
+click 90 58 meta shift
 wait 1000
 shot first
 boxes .kit-web-u
 click 90 75 meta shift
 wait 1000
 shot shift
+boxes .kit-web-u
+click 90 107 meta
+wait 1000
+shot reused
+boxes .kit-web-u
+click 90 75 meta shift
+wait 1000
+shot third
 boxes .kit-web-u
