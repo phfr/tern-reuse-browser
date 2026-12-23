@@ -1,0 +1,4 @@
+https://example.com/one
+https://example.com/two
+https://github.com/octocat/Hello-World/pull/1
+https://github.com/octocat/Hello-World

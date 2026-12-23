@@ -1,0 +1,18 @@
+# With a docked and a floating browser on screen, the docked one is reused.
+# expect before https://example.com/docked https://example.com/floating
+# expect after https://example.com/one https://example.com/floating
+ready
+browser open "https://example.com/docked"
+wait 500
+focus left
+pip new br "https://example.com/floating"
+wait 500
+focus left
+feed links.txt
+wait 400
+shot before
+boxes .kit-web-u
+click 90 58 meta
+wait 1000
+shot after
+boxes .kit-web-u

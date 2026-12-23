@@ -1,0 +1,24 @@
+# A visible floating browser is reused; once stashed it is left alone.
+# expect floating https://example.com/open
+# expect reused https://example.com/one
+# expect stashed https://example.com/one https://example.com/two
+ready
+browser open "https://example.com/open"
+wait 500
+pip float br
+wait 500
+focus left
+feed links.txt
+wait 400
+shot floating
+boxes .kit-web-u
+click 90 58 meta
+wait 1000
+shot reused
+boxes .kit-web-u
+key ctrl+alt+Meta+p
+wait 800
+click 90 75 meta
+wait 1000
+shot stashed
+boxes .kit-web-u

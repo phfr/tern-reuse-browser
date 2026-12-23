@@ -1,0 +1,18 @@
+# A browser in another tab is left alone.
+# expect first https://example.com/one
+# expect other https://example.com/one https://example.com/two
+ready
+feed links.txt
+wait 400
+click 90 58 meta
+wait 1000
+shot first
+boxes .kit-web-u
+tab new
+ready
+feed links.txt
+wait 400
+click 90 75 meta
+wait 1000
+shot other
+boxes .kit-web-u

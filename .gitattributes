@@ -1,0 +1,2 @@
+# The scenarios print this file into a terminal, which needs the CRLF line ends.
+tests/links.txt -text

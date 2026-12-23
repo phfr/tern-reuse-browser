@@ -1,0 +1,14 @@
+# The first link opens a block, the second loads in it.
+# expect first https://example.com/one
+# expect second https://example.com/two
+ready
+feed links.txt
+wait 400
+click 90 58 meta
+wait 1000
+shot first
+boxes .kit-web-u
+click 90 75 meta
+wait 1000
+shot second
+boxes .kit-web-u

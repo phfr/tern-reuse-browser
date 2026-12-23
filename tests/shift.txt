@@ -1,0 +1,14 @@
+# Shift+Cmd-click opens another block.
+# expect first https://example.com/one
+# expect shift https://example.com/one https://example.com/two
+ready
+feed links.txt
+wait 400
+click 90 58 meta
+wait 1000
+shot first
+boxes .kit-web-u
+click 90 75 meta shift
+wait 1000
+shot shift
+boxes .kit-web-u

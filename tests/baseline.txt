@@ -1,0 +1,9 @@
+# One browser block opened without the plugin: run.sh counts blocks by it.
+# expect none
+# expect one https://example.com/open
+ready
+shot none
+browser open "https://example.com/open"
+wait 500
+shot one
+boxes .kit-web-u

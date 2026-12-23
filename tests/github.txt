@@ -1,0 +1,21 @@
+# A repository page is reused like any other link. A pull request is left to
+# Tern, which shows it as a second web page here: a simulated window has no
+# GitHub blocks.
+# expect first https://example.com/one
+# expect repository https://github.com/octocat/Hello-World
+# expect pull https://github.com/octocat/Hello-World https://github.com/octocat/Hello-World/pull/1
+ready
+feed links.txt
+wait 400
+click 90 58 meta
+wait 1000
+shot first
+boxes .kit-web-u
+click 90 107 meta
+wait 1000
+shot repository
+boxes .kit-web-u
+click 90 91 meta
+wait 1000
+shot pull
+boxes .kit-web-u
